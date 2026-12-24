@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "taffy-tabular"
+version = "1.0.0"
+description = "TAFFY: a task-adaptive tabular foundation model for in-context classification and regression (inference)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [{ name = "The TAFFY authors" }]
+keywords = ["tabular", "foundation model", "in-context learning", "classification", "regression"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: BSD License",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "torch>=2.2",
+    "numpy>=1.26",
+    "pandas>=2.0",
+    "scikit-learn>=1.6",
+    "huggingface-hub>=0.24",
+    "safetensors>=0.4",
+    "psutil>=5.9",
+    "tqdm>=4.66",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.scripts]
+taffy-predict = "taffy.cli:main"
+
+[project.urls]
+Repository = "https://github.com/jozerozero/Taffy"
+Paper = "https://openreview.net/forum?id=kplY1m9O5W"
+Classifier = "https://huggingface.co/WhyNotZJ/taffy-classifier"
+Regressor = "https://huggingface.co/WhyNotZJ/taffy-regressor"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
